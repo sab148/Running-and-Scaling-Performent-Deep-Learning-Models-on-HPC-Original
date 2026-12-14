@@ -239,7 +239,7 @@ href="https://go.fzj.de/running-and-scaling-deep-learning-models-on-HPC-slack">S
 href="https://go.fzj.de/running-and-scaling-deep-learning-models-on-HPC-training-page">JSC
 Training Page</a></li>
 <li class="fragment"><a
-href="https://judoor.fz-juelich.de/projects/join/training2643">Judoor
+href="https://judoor.fz-juelich.de/projects/join/training2672">Judoor
 project page invite</a></li>
 <li class="fragment"><a
 href="https://go.fzj.de/running-and-scaling-deep-learning-models-on-HPC">This
@@ -555,9 +555,9 @@ move files, compile, etc</li>
 <h4 id="getting-compute-time">Getting compute time</h4>
 <ul>
 <li class="fragment">Go to <a
-href="https://judoor.fz-juelich.de/projects/join/training2643">https://judoor.fz-juelich.de/projects/join/training2643</a></li>
+href="https://judoor.fz-juelich.de/projects/join/training2672">https://judoor.fz-juelich.de/projects/join/training2672</a></li>
 <li class="fragment">Join the course project
-<code>training2643</code></li>
+<code>training2672</code></li>
 <li class="fragment">Sign the Usage Agreements (<a
 href="https://drive.google.com/file/d/1mEN1GmWyGFp75uMIi4d6Tpek2NC_X8eY/view">Video</a>)</li>
 <li class="fragment">Compute time allocation is based on compute
@@ -821,10 +821,10 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="
 are connected to the supercomputer</h4>
 <div class="sourceCode" id="cb7"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a folder for myself</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="va">$PROJECT_training2643</span>/<span class="va">$USER</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="va">$PROJECT_training2672</span>/<span class="va">$USER</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a shortcut for the project on the home folder</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> ~/course <span class="kw">;</span> <span class="fu">ln</span> <span class="at">-s</span> <span class="va">$PROJECT_training2643</span>/<span class="va">$USER</span> ~/course</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> ~/course <span class="kw">;</span> <span class="fu">ln</span> <span class="at">-s</span> <span class="va">$PROJECT_training2672</span>/<span class="va">$USER</span> ~/course</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Enter course folder and</span></span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/course</span>
@@ -1064,7 +1064,7 @@ example</h3>
 <p><code>code jureca-matrix.sbatch</code></p>
 <div class="sourceCode" id="cb17"><pre
 class="sourceCode numberSource bash number-lines"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb17-2"><a href="#cb17-2"></a><span class="co">#SBATCH --account=training2643           # Who pays?</span></span>
+<span id="cb17-2"><a href="#cb17-2"></a><span class="co">#SBATCH --account=training2672           # Who pays?</span></span>
 <span id="cb17-3"><a href="#cb17-3"></a><span class="co">#SBATCH --nodes=1                        # How many compute nodes</span></span>
 <span id="cb17-4"><a href="#cb17-4"></a><span class="co">#SBATCH --job-name=matrix-multiplication</span></span>
 <span id="cb17-5"><a href="#cb17-5"></a><span class="co">#SBATCH --ntasks-per-node=1              # How many mpi processes/node</span></span>
@@ -1073,7 +1073,7 @@ class="sourceCode numberSource bash number-lines"><code class="sourceCode bash">
 <span id="cb17-8"><a href="#cb17-8"></a><span class="co">#SBATCH --error=error.%j</span></span>
 <span id="cb17-9"><a href="#cb17-9"></a><span class="co">#SBATCH --time=00:01:00          # For how long can it run?</span></span>
 <span id="cb17-10"><a href="#cb17-10"></a><span class="co">#SBATCH --partition=dc-gpu         # Machine partition</span></span>
-<span id="cb17-11"><a href="#cb17-11"></a><span class="co">#SBATCH --reservation=RSPDLM_Day1  # For today only</span></span>
+<span id="cb17-11"><a href="#cb17-11"></a><span class="co">#SBATCH --reservation=course_day1  # For today only</span></span>
 <span id="cb17-12"><a href="#cb17-12"></a></span>
 <span id="cb17-13"><a href="#cb17-13"></a><span class="ex">module</span> load Stages/2025</span>
 <span id="cb17-14"><a href="#cb17-14"></a><span class="ex">module</span> load GCC OpenMPI PyTorch  <span class="co"># Load the correct modules on the compute node(s)</span></span>
@@ -1117,7 +1117,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href=
 <li class="fragment">Some partitions have reservations, which means that
 only certain users can use them at certain times.</li>
 <li class="fragment">For this course, it’s called
-<code>training2643</code></li>
+<code>training2672</code></li>
 </ul>
 </section>
 <section class="slide level2">
@@ -1293,10 +1293,10 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb41-1"><a href=
 <p>Then register it as a Jupyter kernel:</p>
 <div class="sourceCode" id="cb42"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> ipykernel install <span class="at">--user</span> <span class="dt">\</span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--name</span> training2643-uv <span class="dt">\</span></span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--display-name</span> <span class="st">&quot;Python (training2643 / uv)&quot;</span></span></code></pre></div>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--name</span> training2672-uv <span class="dt">\</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--display-name</span> <span class="st">&quot;Python (training2672 / uv)&quot;</span></span></code></pre></div>
 <p>You can now select it as the kernel in Jupyter.</p>
-<pre class="text"><code>Python (training2643 / uv)</code></pre>
+<pre class="text"><code>Python (training2672 / uv)</code></pre>
 </section>
 <section class="slide level2">
 
@@ -1320,7 +1320,7 @@ Slurm job</h3>
 <div class="sourceCode" id="cb46"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --account=training2643</span></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --account=training2672</span></span>
 <span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --nodes=1</span></span>
 <span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=cat-classifier</span></span>
 <span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --ntasks-per-node=1</span></span>
@@ -1329,7 +1329,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb46-1"><a href=
 <span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --error=error.%j</span></span>
 <span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=00:20:00</span></span>
 <span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --partition=dc-gpu</span></span>
-<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --reservation=RSPDLM_Day1</span></span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --reservation=course_day1</span></span>
 <span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load Stages/2025</span>
 <span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load GCC OpenMPI Python</span>
@@ -1413,7 +1413,7 @@ classifier</h3>
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> fastai.sbatch</span></code></pre></div>
 <div class="sourceCode" id="cb55"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --account=training2643</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --account=training2672</span></span>
 <span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mail-user=MYUSER@fz-juelich.de</span></span>
 <span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mail-type=ALL</span></span>
 <span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --nodes=1</span></span>
@@ -1424,7 +1424,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb55-1"><a href=
 <span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --error=error.%j</span></span>
 <span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=00:20:00</span></span>
 <span id="cb55-12"><a href="#cb55-12" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --partition=dc-gpu</span></span>
-<span id="cb55-13"><a href="#cb55-13" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --reservation=RSPDLM_Day1  # For today only</span></span>
+<span id="cb55-13"><a href="#cb55-13" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --reservation=course_day1  # For today only</span></span>
 <span id="cb55-14"><a href="#cb55-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb55-15"><a href="#cb55-15" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="va">$HOME</span>/course/</span>
 <span id="cb55-16"><a href="#cb55-16" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate <span class="co"># Now we finally use the fastai module</span></span>
@@ -1475,7 +1475,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb58-1"><a href=
 <p>If you run it longer, you will get the actual error:</p>
 <div class="sourceCode" id="cb59"><pre
 class="sourceCode python"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>Traceback (most recent call last):</span>
-<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>  File <span class="st">&quot;/p/project/training2643/khalfaoui1/cats.py&quot;</span>, line <span class="dv">5</span>, <span class="kw">in</span> <span class="op">&lt;</span>module<span class="op">&gt;</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>  File <span class="st">&quot;/p/project/training2672/khalfaoui1/cats.py&quot;</span>, line <span class="dv">5</span>, <span class="kw">in</span> <span class="op">&lt;</span>module<span class="op">&gt;</span></span>
 <span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>    path <span class="op">=</span> untar_data(URLs.PETS)<span class="op">/</span><span class="st">&#39;images&#39;</span></span>
 <span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>    ...</span>
 <span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>    ...</span>
@@ -1691,7 +1691,7 @@ Host *.jureca
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="ex">srun</span> <span class="at">--time</span><span class="op">=</span>00:05:00 <span class="dt">\</span></span>
 <span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">--nodes</span><span class="op">=</span>1 <span class="at">--ntasks</span><span class="op">=</span>1 <span class="dt">\</span></span>
 <span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">--partition</span><span class="op">=</span>dc-gpu <span class="dt">\</span></span>
-<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">--account</span> training2643 <span class="dt">\</span></span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">--account</span> training2672 <span class="dt">\</span></span>
 <span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">--cpu_bind</span><span class="op">=</span>none <span class="dt">\</span></span>
 <span id="cb73-6"><a href="#cb73-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">--pty</span> /bin/bash <span class="at">-i</span></span>
 <span id="cb73-7"><a href="#cb73-7" aria-hidden="true" tabindex="-1"></a></span>

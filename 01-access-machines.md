@@ -12,7 +12,7 @@ Links for the complimentary parts of this course:
 - [Zoom](https://go.fzj.de/running-and-scaling-deep-learning-models-on-HPC-zoom)
 - [Slack](https://go.fzj.de/running-and-scaling-deep-learning-models-on-HPC-slack)
 - [JSC Training Page](https://go.fzj.de/running-and-scaling-deep-learning-models-on-HPC-training-page)
-- [Judoor project page invite](https://judoor.fz-juelich.de/projects/join/training2643)
+- [Judoor project page invite](https://judoor.fz-juelich.de/projects/join/training2672)
 - [This document: https://go.fzj.de/running-and-scaling-deep-learning-models-on-HPC](https://go.fzj.de/running-and-scaling-deep-learning-models-on-HPC)
 - Our mailing list for [AI news](https://lists.fz-juelich.de/postorius/lists/ai.jsc.lists.fz-juelich.de/)
 - [Survey at the end of the course](https://go.fzj.de/bringing-dl-workloads-to-jsc-survey)
@@ -235,8 +235,8 @@ Please open this document on your own browser! We will need it for the exercises
 ### Connecting to Jureca DC
 
 #### Getting compute time
-- Go to [https://judoor.fz-juelich.de/projects/join/training2643](https://judoor.fz-juelich.de/projects/join/training2643)
-- Join the course project `training2643`
+- Go to [https://judoor.fz-juelich.de/projects/join/training2672](https://judoor.fz-juelich.de/projects/join/training2672)
+- Join the course project `training2672`
 - Sign the Usage Agreements ([Video](https://drive.google.com/file/d/1mEN1GmWyGFp75uMIi4d6Tpek2NC_X8eY/view))
 - Compute time allocation is based on compute projects. For every compute job, a compute project pays.
 - Time is measured in core-hours. One hour of Jureca DC is 128 core-hours.
@@ -491,10 +491,10 @@ khalfaoui1@jrlogin03~ $
 
 ```bash
 # Create a folder for myself
-mkdir $PROJECT_training2643/$USER
+mkdir $PROJECT_training2672/$USER
 
 # Create a shortcut for the project on the home folder
-rm -rf ~/course ; ln -s $PROJECT_training2643/$USER ~/course
+rm -rf ~/course ; ln -s $PROJECT_training2672/$USER ~/course
 
 # Enter course folder and
 cd ~/course
@@ -758,7 +758,7 @@ Simple Linux Utility for Resource Management
 
 ``` {.bash .number-lines}
 #!/bin/bash
-#SBATCH --account=training2643           # Who pays?
+#SBATCH --account=training2672           # Who pays?
 #SBATCH --nodes=1                        # How many compute nodes
 #SBATCH --job-name=matrix-multiplication
 #SBATCH --ntasks-per-node=1              # How many mpi processes/node
@@ -767,7 +767,7 @@ Simple Linux Utility for Resource Management
 #SBATCH --error=error.%j
 #SBATCH --time=00:01:00          # For how long can it run?
 #SBATCH --partition=dc-gpu         # Machine partition
-#SBATCH --reservation=RSPDLM_Day1  # For today only
+#SBATCH --reservation=course_day1  # For today only
 
 module load Stages/2025
 module load GCC OpenMPI PyTorch  # Load the correct modules on the compute node(s)
@@ -816,7 +816,7 @@ squeue --me
 ### Reservations
 
 - Some partitions have reservations, which means that only certain users can use them at certain times.
-- For this course, it's called `training2643`
+- For this course, it's called `training2672`
 
 --- 
 
@@ -1052,14 +1052,14 @@ Then register it as a Jupyter kernel:
 
 ```bash
 python -m ipykernel install --user \
-    --name training2643-uv \
-    --display-name "Python (training2643 / uv)"
+    --name training2672-uv \
+    --display-name "Python (training2672 / uv)"
 ```
 
 You can now select it as the kernel in Jupyter.
 
 ```text
-Python (training2643 / uv)
+Python (training2672 / uv)
 ```
 
 ---
@@ -1092,7 +1092,7 @@ For example:
 ```bash
 #!/bin/bash
 
-#SBATCH --account=training2643
+#SBATCH --account=training2672
 #SBATCH --nodes=1
 #SBATCH --job-name=cat-classifier
 #SBATCH --ntasks-per-node=1
@@ -1101,7 +1101,7 @@ For example:
 #SBATCH --error=error.%j
 #SBATCH --time=00:20:00
 #SBATCH --partition=dc-gpu
-#SBATCH --reservation=RSPDLM_Day1
+#SBATCH --reservation=course_day1
 
 module load Stages/2025
 module load GCC OpenMPI Python
@@ -1208,7 +1208,7 @@ code fastai.sbatch
 
 ```bash
 #!/bin/bash
-#SBATCH --account=training2643
+#SBATCH --account=training2672
 #SBATCH --mail-user=MYUSER@fz-juelich.de
 #SBATCH --mail-type=ALL
 #SBATCH --nodes=1
@@ -1219,7 +1219,7 @@ code fastai.sbatch
 #SBATCH --error=error.%j
 #SBATCH --time=00:20:00
 #SBATCH --partition=dc-gpu
-#SBATCH --reservation=RSPDLM_Day1  # For today only
+#SBATCH --reservation=course_day1  # For today only
 
 cd $HOME/course/
 source .venv/bin/activate # Now we finally use the fastai module
@@ -1280,7 +1280,7 @@ If you run it longer, you will get the actual error:
 
 ```python
 Traceback (most recent call last):
-  File "/p/project/training2643/khalfaoui1/cats.py", line 5, in <module>
+  File "/p/project/training2672/khalfaoui1/cats.py", line 5, in <module>
     path = untar_data(URLs.PETS)/'images'
     ...
     ...
@@ -1528,7 +1528,7 @@ On the supercomputer:
 srun --time=00:05:00 \
      --nodes=1 --ntasks=1 \
      --partition=dc-gpu \
-     --account training2643 \
+     --account training2672 \
      --cpu_bind=none \
      --pty /bin/bash -i
 
