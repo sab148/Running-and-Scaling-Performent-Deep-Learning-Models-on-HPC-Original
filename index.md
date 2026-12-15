@@ -2,7 +2,7 @@
 author: Alexandre Strube // Sabrina Benassou // Ismail Khalfaoui-Hassani // Javad Kasravi
 title: Running and Scaling Performent Deep Learning Models on HPC
 #subtitle: A primer in supercomputers
-date: September 08/09/10, 2026
+date: December 15/16/17, 2026
 
 ---
 
