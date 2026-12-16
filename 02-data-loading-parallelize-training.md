@@ -157,7 +157,7 @@ Let's have a look at the files **```train/to_distributed_training.py```** and **
     - Activate your environment:
 
         ```bash
-        source $HOME/course/sc_venv_template/activate.sh
+        source $HOME/course/.venv/bin/activate
         ```
 
     - Run:
